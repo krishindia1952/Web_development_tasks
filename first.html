@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Page</title>
+</head>
+<body>
+
+    <h2>Live Content Updater</h2>
+
+    <form id="myForm">
+        <label for="userInput">Enter some text:</label>
+        <input type="text" id="userInput" placeholder="Type here...">
+        <button type="submit">Update Content</button>
+    </form>
+
+    <hr>
+
+    <h3>Here is your input:</h3>
+    <div id="displayArea"></div>
+
+    <script>
+        // Select the necessary elements from the DOM
+        const myForm = document.getElementById('myForm');
+        const userInput = document.getElementById('userInput');
+        const displayArea = document.getElementById('displayArea');
+
+        // 2. Use addEventListener to listen for the form submission
+        myForm.addEventListener('submit', function(event) {
+            // Prevent the default form submission which causes a page refresh
+            event.preventDefault();
+
+            // 3. Capture the input value
+            const inputText = userInput.value;
+
+            // 4. Display the input inside the <div> using innerText
+            displayArea.innerText = `You wrote: ${inputText}`;
+
+            // Optional: Clear the input box after submission
+            userInput.value = "";
+        });
+    </script>
+
+</body>
+</html>
